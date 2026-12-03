@@ -1,48 +1,32 @@
-# Void Anti Cheat
+# Void Anti Cheat (VAC)
 
-A lightweight, server-side anti-cheat plugin for Paper-compatible Minecraft servers, including DivineMC builds that support the matching Paper API.
+**Status: integrated into [VoidcatCore](https://github.com/voidcat14/voidcatcore).**
 
-## Build
+The VAC detection logic from this repository has been ported into VoidcatCore as its built-in `AntiCheatService`. The standalone source is kept here as the original project/reference; Voidcat SMP should use the integrated VoidcatCore implementation.
 
-- Java 25
-- Maven
-- Paper API 1.21.11
+## For Voidcat SMP
 
-Run:
+- Install **VoidcatCore only** for the integrated VAC checks.
+- Do **not** install this standalone VoidAntiCheat JAR alongside VoidcatCore. Both register the `/vac` command and duplicate event checks.
+- Configure the integrated checks in `plugins/VoidcatCore/config.yml` under `anticheat:`.
+- Use `/vac help`, `/vac checks`, `/vac info <player>`, `/vac alerts`, `/vac verbose`, and `/vac reload`.
+- Staff alerts require `vac.alerts` or `vac.admin`; `vac.bypass` excludes a player from checks.
 
-```bash
-mvn -B clean package
-```
-
-The plugin JAR is created at `target/VoidAntiCheat-0.1.0.jar`.
-
-## Install
-
-1. Download the JAR from the GitHub Releases page.
-2. Put it in the server's `plugins/` folder.
-3. Restart the server.
-4. Edit `plugins/VoidAntiCheat/config.yml` and restart or run `/vac reload`.
-
-## Commands
-
-- `/vac` or `/vac help` — help
-- `/vac checks` — list implemented checks
-- `/vac info <player>` — show in-memory violation counts
-- `/vac alerts` — toggle staff alerts
-- `/vac verbose` — toggle console detail
-- `/vac reload` — reload configuration
-
-Permission: `vac.admin`. Alert recipients need `vac.alerts` or `vac.admin`. Bypass: `vac.bypass`.
-
-## Current checks
+## Integrated checks
 
 - Speed and unusual vertical movement heuristics
-- Reach distance heuristic
+- Reach-distance heuristic
 - High-rate swing/animation heuristic
-- Optional basic scaffold placement heuristic (disabled by default)
+- Optional basic scaffold-placement heuristic (disabled by default)
+
+The integrated checks are **advisory only**: they report suspicious activity and do not automatically punish players.
 
 ## Important limitations
 
-This is an initial foundation, **not a complete or guaranteed cheat detector**. Server-side checks cannot reliably identify every client modification. Movement, combat, ping, knockback, vehicles, effects, server lag, and game mechanics can produce unusual events. The included heuristics can produce false positives and should be tested on your exact server version before enforcement. Automatic punishment is deliberately off by default. More checks (including robust packet-level checks) require additional implementation and testing.
+This is an initial anti-cheat foundation, not a complete or guaranteed cheat detector. Movement, combat, ping, knockback, vehicles, effects, server lag, and normal game mechanics can produce unusual events. False positives are possible. Test and tune thresholds on the exact server version before relying on alerts.
 
-Do not use a single flag as proof of cheating. Review evidence and tune thresholds for your server.
+Do not treat one flag as proof of cheating. Review evidence and tune thresholds for your server.
+
+## Original standalone build
+
+The original standalone plugin source and build workflow remain in this repository for reference. They are not the recommended Voidcat SMP deployment. The active integrated implementation and its build/release are maintained in [voidcatcore](https://github.com/voidcat14/voidcatcore).
