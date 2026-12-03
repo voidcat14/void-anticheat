@@ -1,0 +1,18 @@
+settings:
+  alerts: true
+  verbose: false
+  max-violations-before-alert: 3
+  # Detection is advisory by default. Configure punishments only after testing.
+  auto-punish: false
+checks:
+  movement:
+    enabled: true
+    max-horizontal-speed: 1.25
+    max-vertical-speed: 1.65
+  combat:
+    enabled: true
+    max-reach: 4.2
+  autoclicker:
+    enabled: true
+    minimum-samples: 20
+    minimum-cps: 22
