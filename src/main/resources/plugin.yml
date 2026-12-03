@@ -1,0 +1,18 @@
+name: VoidAntiCheat
+version: 0.1.0
+main: me.voidcat.anticheat.VoidAntiCheat
+api-version: '1.21'
+authors: [Voidcat]
+description: Lightweight server-side anti-cheat for Voidcat SMP.
+commands:
+  vac:
+    description: Void Anti Cheat administration command
+    usage: /vac [help|checks|info|alerts|reload|verbose]
+    permission: vac.admin
+permissions:
+  vac.admin:
+    default: op
+  vac.alerts:
+    default: op
+  vac.bypass:
+    default: false
