@@ -78,7 +78,7 @@ public final class VoidAntiCheat extends JavaPlugin implements Listener {
         if (horizontal > getConfig().getDouble("checks.movement.max-horizontal-speed", 1.25))
             flag(p, "Speed", String.format("horizontal=%.2f", horizontal));
         if (vertical > getConfig().getDouble("checks.movement.max-vertical-speed", 1.65)
-                && !p.isOnGround() && !p.isJumping())
+                && !p.isOnGround())
             flag(p, "Flight", String.format("vertical=%.2f", vertical));
     }
 
